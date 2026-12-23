@@ -36,9 +36,29 @@ It uses your own Claude Code login. Results go to `benchmark/results/`. The note
 ## What it does not show
 
 - **Whether high effort gives better work.** All three setups solve these tasks, so they cannot tell a good answer from a great one.
-- **Long sessions.** Each run is one message in a new chat.
-- **An exact saving.** Against `xhigh`, the three rounds saved 44%, 22% and 11% of the cost. That is enough to see a direction, not a precise number.
+- **Very long sessions.** The longest chat here has eight messages.
+- **An exact saving.** Against `xhigh`, the three rounds of single tasks saved 44%, 22% and 11% of the cost. That is enough to see a direction, not a precise number.
 - **Other languages.** All tasks are small JavaScript projects.
+
+## One chat
+
+Real work is rarely one message in a new chat. So we also gave Claude the five tasks in one chat, in one repository, with three short messages between them, such as "Commit that with a short message." That makes eight messages. We did this twice for each setup, on Opus 5.6. These are the averages for one chat:
+
+| | Cost | Time | Checks passed |
+|---|---|---|---|
+| Always `xhigh` | $2.20 | 533 s | 100% |
+| autogear | $1.45 | 311 s | 97.5% |
+| Always `medium` | $1.38 | 296 s | 100% |
+
+- Against `xhigh`, autogear cost 28% less in one round and 39% less in the other.
+- It missed one check, in one round: the text of the footer in `small-edit`. That message ran at `medium`, the same effort as in the `medium` setup.
+- It chose low for the review, high for the bug and the design, and medium for the rest. In one round it stayed at high for the commit after the bug fix.
+
+```bash
+node benchmark/one-chat.mjs --rounds 1   # all three setups, about $5
+```
+
+The results are in [`results/extra/`](results/extra).
 
 ## Splitting work
 

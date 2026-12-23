@@ -71,7 +71,8 @@ You always see what it does:
 
 - **If you usually work at `xhigh`**, yes. The same five coding tasks cost 27% less and took 45% less time, and the work passed the same hidden checks.
 - **If you usually work at `medium`**, it will not save you money. It gives plans and hard bugs more effort without you having to think about it. Our tasks were not hard enough to show whether that gives better work.
-- **It varies.** Between rounds, the saving against `xhigh` went from 11% to 44% of the cost, and from 20% to 62% of the time.
+- **In one normal chat**, the result is much the same. With the same tasks as eight messages in one chat, autogear cost 34% less and took 42% less time than `xhigh`, over two rounds. It missed one small check in one of them, which `xhigh` and `medium` did not. [More about this test](benchmark#one-chat).
+- **It varies.** Between rounds of the first test, the saving against `xhigh` went from 11% to 44% of the cost, and from 20% to 62% of the time.
 
 <details>
 <summary><b>All the numbers</b></summary>
