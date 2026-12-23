@@ -1,8 +1,18 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import type { Car, Gear, Pause, View } from '../types'
-import { GEARS, agentsText, cardText, changeText, judge, sourceOf, statusText } from './gears'
+import type { Car, Gear, ShownPause, View } from '../types'
+import {
+  GEARS,
+  agentsText,
+  bringsOwnEffort,
+  cardText,
+  changeText,
+  judge,
+  keepsCache,
+  sourceOf,
+  statusText,
+} from './gears'
 import { SPLIT, labelMessage } from './label'
 
 const START: Car = { gear: 'code', pause: null, seen: null, last: null }
@@ -10,27 +20,36 @@ const NOTHING: View = { gear: null, model: '', pause: null, agents: [] }
 const car = atom({ plugin: 'autogear', key: 'car' } as const, START)
 const view = atom({ plugin: 'autogear', key: 'view' } as const, NOTHING)
 
-async function show($: EngineInterface, gear: Gear | null, model: string, pause: Pause) {
+const LEVEL = /^(low|medium|high|xhigh|max|auto)$/i
+
+async function show($: EngineInterface, gear: Gear | null, model: string, pause: ShownPause) {
   await update($, view, (now): View => ({ ...now, gear, model, pause }))
 }
 
+/** The person chose an effort, so autogear steps aside until /autogear on. */
+async function giveWay($: EngineInterface, model: string) {
+  await update($, car, (now): Car => ({ ...now, pause: 'effort' }))
+  await show($, null, model, 'effort')
+  $.ui.toast('You changed the effort, so autogear is paused. /autogear on starts it again.')
+}
+
 /** Labels a person's message and moves the gear. Answers the new gear, or null when it stays. */
-async function shiftFor($: EngineInterface, text: string): Promise<Gear | null> {
+async function shiftFor($: EngineInterface, text: string, canSplit: boolean): Promise<Gear | null> {
   const { gear, pause } = await read($, car)
-  if (pause !== null) return null
+  if (pause !== null || !keepsCache(await $.session.model())) return null
 
   const label = await labelMessage($, text, gear)
   if (label === 'same') return null
 
-  const next = label ?? 'code'
+  const next = label === null || (label === 'parallel' && !canSplit) ? 'code' : label
   await update($, car, (now): Car => ({ ...now, gear: next }))
 
   return next
 }
 
 export const register: Register = on => {
-  let isCommand = false
-  let labelled: string | null = null
+  let hasOwnEffort = false
+  let handled: string | null = null // The last text prompt.submit dealt with, for turn.start.
 
   on('session.start', async ($, e, next) => {
     await $.command.register({
@@ -46,9 +65,9 @@ export const register: Register = on => {
     return next(e)
   })
 
-  // /clear starts a new conversation in the same session.
+  // /clear and /resume move to another conversation in the same session.
   on('session.end', async ($, e, next) => {
-    if (e.reason === 'clear') {
+    if (e.reason === 'clear' || e.reason === 'resume') {
       const { pause } = await read($, car)
       await update($, car, (now): Car => ({ ...now, gear: 'code', last: null }))
       await show($, null, '', pause)
@@ -67,18 +86,28 @@ export const register: Register = on => {
       await show($, null, '', isOff ? 'off' : null)
     }
     const now = await read($, car)
+    const model = await $.session.model()
 
-    return { text: cardText(now.gear, now.pause) }
+    return { text: cardText(now.gear, now.pause ?? (keepsCache(model) ? null : 'model'), model) }
+  })
+
+  // Choosing the level the session is already at changes nothing that turn.step could see.
+  on('command.run', { command: 'effort' }, async ($, e, next) => {
+    const result = await next(e)
+    if (LEVEL.test(e.args.trim()) && (await read($, car)).pause === null) await giveWay($, '')
+
+    return result
   })
 
   // A person's message: find its gear before it goes out. One typed while Claude
   // works joins the running turn; if it starts its own turn later, turn.start labels it.
   on('prompt.submit', async ($, e, next) => {
-    const isOwnTurn = e.command === undefined && e.isMeta !== true && e.turnId === undefined
-    if (!isOwnTurn || sourceOf(e.text) !== 'person') return next(e)
+    const isOwnTurn = e.turnId === undefined
+    const isPerson = e.command === undefined && e.isMeta !== true && sourceOf(e.text) === 'person'
+    if (isOwnTurn || !isPerson) handled = e.text
+    if (!isOwnTurn || !isPerson) return next(e)
 
-    labelled = e.text
-    const gear = await shiftFor($, e.text)
+    const gear = await shiftFor($, e.text, true)
 
     return next(gear === 'parallel' ? { ...e, context: [...(e.context ?? []), SPLIT] } : e)
   })
@@ -86,10 +115,10 @@ export const register: Register = on => {
   on('turn.start', async ($, e, next) => {
     if (e.agentId !== undefined) return next(e)
 
-    const source = sourceOf(e.text)
-    isCommand = source === 'command'
-    if (source === 'person' && labelled !== e.text) await shiftFor($, e.text)
-    labelled = null
+    hasOwnEffort = bringsOwnEffort(e.text)
+    // The note on splitting can only travel with prompt.submit, so parallel is out here.
+    if (sourceOf(e.text) === 'person' && handled !== e.text) await shiftFor($, e.text, false)
+    handled = null
 
     return next(e)
   })
@@ -110,14 +139,15 @@ export const register: Register = on => {
 
     const now = await read($, car)
     if (now.pause !== null) return yield* next(e)
+    if (!keepsCache(e.model)) {
+      if (e.index === 0) await show($, null, e.model, 'model')
 
-    const { seen, shift, userChanged } = judge(now.seen, e, isCommand, e.index)
-    const pause: Pause = userChanged ? 'effort' : null
-    if (e.index === 0) await show($, shift ? now.gear : null, e.model, pause)
-    if (userChanged) {
-      await update($, car, (was): Car => ({ ...was, pause }))
-      $.ui.toast('You changed the effort, so autogear is paused. /autogear on starts it again.')
+      return yield* next(e)
     }
+
+    const { seen, shift, userChanged } = judge(now.seen, e, hasOwnEffort, e.index)
+    if (userChanged) await giveWay($, e.model)
+    else if (e.index === 0) await show($, shift ? now.gear : null, e.model, null)
     if (!shift) return yield* next(e)
 
     // Every request of the main chat goes out at the gear's effort.
@@ -159,7 +189,7 @@ export const register: Register = on => {
   on('ui.render', { component: 'StatusLine' }, async ($, e, next) => {
     const { gear, model, pause, agents } = await read($, view)
     const main = statusText(gear, model, pause)
-    const helpers = agentsText(agents)
+    const helpers = pause === 'off' ? '' : agentsText(agents)
     if (main === undefined && helpers === '') return next(e)
 
     const { Box, Text } = $.ui.resolve(e)

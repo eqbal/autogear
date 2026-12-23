@@ -10,12 +10,14 @@ function session($: any, on: any, setup: { reply?: string | null; env?: Record<s
     reply: setup.reply === undefined ? 'code' : setup.reply,
     sent: [] as any[],
     asked: [] as any[],
+    model: 'claude-opus-5-6',
     contexts: [] as string[],
     toasts: [] as string[],
     rows: [] as { type: string; name?: string; text: string }[],
   }
   const clock = mock.clock(on)
   mock.env(on, setup.env ?? {})
+  on('command.run', { command: 'effort' }, () => ({ text: 'Set' }))
   on('command.register', () => ({ value: { command: 'autogear' } }))
   on('session.start', (_: any, e: any) => ({ cwd: e.cwd }))
   on('session.end', (_: any, e: any) => ({ sessionId: e.sessionId }))
@@ -24,6 +26,7 @@ function session($: any, on: any, setup: { reply?: string | null; env?: Record<s
     seen.contexts.push(...(e.context ?? []))
     return { text: e.text, context: e.context }
   })
+  on('session.model', () => ({ value: seen.model }))
   on('ui.toast', (_: any, e: any) => {
     seen.toasts.push(e.text)
     return { value: undefined }
@@ -82,9 +85,12 @@ function session($: any, on: any, setup: { reply?: string | null; env?: Record<s
         origin: { kind: 'composer' },
         presentation: { isFullscreen: false, columns: 80 },
       })).text as string,
+    effort: (args: string) =>
+      $.command.run({ command: 'effort', args, origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 80 } }),
     start: () => $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true }),
-    say: async (text: string, one: Step = { model: 'opus', effort: 'medium' }) => {
+    say: async (text: string, one: Step = { model: 'claude-opus-5-6', effort: 'medium' }) => {
       turn += 1
+      seen.model = one.model
       const command = text.startsWith('<command') ? { name: 'x', args: '' } : undefined
       await $.prompt.submit({ text, wait: false, origin: { kind: 'composer' }, ...(command && { command }) } as any)
       await $.turn.start({ text, turnId: `t${turn}` })
@@ -101,7 +107,7 @@ describe('shifting', () => {
       s.seen.reply = reply!
       const sent = await s.say('a message')
       expect(sent.effort).toBe(effort)
-      expect(sent.model).toBe('opus')
+      expect(sent.model).toBe('claude-opus-5-6')
     }
   })
 
@@ -117,7 +123,7 @@ describe('shifting', () => {
     const s = session($, on, { reply: 'debug' })
     await s.start()
     await s.say('it crashes')
-    expect((await s.step({ model: 'opus', effort: 'medium', index: 3 })).effort).toBe('high')
+    expect((await s.step({ model: 'claude-opus-5-6', effort: 'medium', index: 3 })).effort).toBe('high')
   })
 
   test('no usable label means the code gear', async ($, on) => {
@@ -133,7 +139,7 @@ describe('shifting', () => {
   test('works from a session at xhigh', async ($, on) => {
     const s = session($, on, { reply: 'code' })
     await s.start()
-    const at = { model: 'opus', effort: 'xhigh' }
+    const at = { model: 'claude-opus-5-6', effort: 'xhigh' }
     expect((await s.say('add a button', at)).effort).toBe('medium')
     expect((await s.say('add another', at)).effort).toBe('medium')
     expect(s.seen.toasts.length).toBe(0)
@@ -146,7 +152,7 @@ describe('what is left alone', () => {
     await s.start()
     await s.say('it crashes')
     await $.turn.start({ text: 'you are a helper', turnId: 'a', agentId: 'a1' })
-    expect((await s.step({ model: 'sonnet', effort: 'medium', agentId: 'a1' })).effort).toBe('medium')
+    expect((await s.step({ model: 'claude-sonnet-5-6', effort: 'medium', agentId: 'a1' })).effort).toBe('medium')
     expect(s.seen.asked.length).toBe(1)
   })
 
@@ -155,7 +161,7 @@ describe('what is left alone', () => {
     await s.start()
     await s.say('it crashes')
     const text = '<command-message>x</command-message>\n<command-name>/x</command-name>'
-    expect((await s.say(text, { model: 'opus', effort: 'low' })).effort).toBe('low')
+    expect((await s.say(text, { model: 'claude-opus-5-6', effort: 'low' })).effort).toBe('low')
     expect(s.seen.asked.length).toBe(1)
     expect(s.seen.toasts.length).toBe(0)
     s.seen.reply = 'same'
@@ -173,9 +179,43 @@ describe('what is left alone', () => {
   test('a model without effort', async ($, on) => {
     const s = session($, on, { reply: 'debug' })
     await s.start()
-    expect((await s.say('it crashes', { model: 'old' })).effort).toBe(undefined)
-    expect(await s.shown()).toBe('')
+    expect((await s.say('it crashes', { model: 'claude-haiku-4-5' })).effort).toBe(undefined)
     expect(s.notices()).toEqual([])
+  })
+
+  test('an older model, which would pay for the whole chat again on each change', async ($, on) => {
+    const s = session($, on, { reply: 'debug' })
+    await s.start()
+    const old = { model: 'claude-opus-5', effort: 'medium' }
+    expect((await s.say('it crashes', old)).effort).toBe('medium')
+    expect(s.seen.asked.length).toBe(0)
+    expect(await s.shown()).toBe('⚙ autogear paused on Opus 5')
+    s.seen.model = 'claude-opus-5'
+    expect(await s.run('')).toContain('Opus 5')
+    expect((await s.say('it still crashes')).effort).toBe('high')
+    expect(await s.shown()).toBe('⚙ debug · Opus 5.6 · high')
+  })
+
+  test('a message with ultrathink, which brings its own effort for one turn', async ($, on) => {
+    const s = session($, on, { reply: 'code' })
+    await s.start()
+    const raised = { model: 'claude-opus-5-6', effort: 'xhigh' }
+    expect((await s.say('first message, ultrathink', raised)).effort).toBe('xhigh')
+    expect((await s.say('add a button')).effort).toBe('medium')
+    expect((await s.say('Ultrathink about this one', raised)).effort).toBe('xhigh')
+    expect((await s.say('add another')).effort).toBe('medium')
+    expect(s.seen.toasts.length).toBe(0)
+  })
+
+  test('a prompt the engine sends for itself', async ($, on) => {
+    const s = session($, on, { reply: 'debug' })
+    await s.start()
+    await s.say('it crashes')
+    s.seen.reply = 'code'
+    await $.prompt.submit({ text: 'keep going', wait: false, isMeta: true, origin: { kind: 'composer' } } as any)
+    await $.turn.start({ text: 'keep going', turnId: 't9' })
+    expect((await s.step({ model: 'claude-opus-5-6', effort: 'medium' })).effort).toBe('high')
+    expect(s.seen.asked.length).toBe(1)
   })
 })
 
@@ -184,7 +224,7 @@ describe('the person wins', () => {
     const s = session($, on, { reply: 'debug' })
     await s.start()
     await s.say('it crashes')
-    const max = { model: 'opus', effort: 'max' }
+    const max = { model: 'claude-opus-5-6', effort: 'max' }
     expect((await s.say('try again', max)).effort).toBe('max')
     expect((await s.say('and again', max)).effort).toBe('max')
     expect(s.seen.toasts.length).toBe(1)
@@ -192,18 +232,46 @@ describe('the person wins', () => {
     expect(await s.shown()).toBe('⚙ autogear paused')
   })
 
+  test('typing /effort with a level pauses, even when the session is already at it', async ($, on) => {
+    const s = session($, on, { reply: 'debug' })
+    await s.start()
+    expect((await s.say('it crashes')).effort).toBe('high')
+    await s.effort('medium')
+    expect(await s.shown()).toBe('⚙ autogear paused')
+    expect((await s.say('it still crashes')).effort).toBe('medium')
+    expect(s.seen.toasts.length).toBe(1)
+  })
+
+  test('/effort before the first message is kept', async ($, on) => {
+    const s = session($, on, { reply: 'code' })
+    await s.start()
+    await s.effort('max')
+    expect((await s.say('add a button', { model: 'claude-opus-5-6', effort: 'max' })).effort).toBe('max')
+  })
+
+  test('/effort alone, or while autogear is off, changes nothing', async ($, on) => {
+    const s = session($, on, { reply: 'debug' })
+    await s.start()
+    await s.effort('')
+    expect((await s.say('it crashes')).effort).toBe('high')
+    await s.run('off')
+    await s.effort('low')
+    expect(await s.shown()).toBe('')
+    expect(s.seen.toasts.length).toBe(0)
+  })
+
   test('/model bringing its own level does not pause', async ($, on) => {
     const s = session($, on, { reply: 'debug' })
     await s.start()
     await s.say('it crashes')
-    expect((await s.say('still', { model: 'sonnet', effort: 'low' })).effort).toBe('high')
+    expect((await s.say('still', { model: 'claude-sonnet-5-6', effort: 'low' })).effort).toBe('high')
     expect(s.seen.toasts.length).toBe(0)
   })
 
   test('CLAUDE_CODE_EFFORT_LEVEL pauses from the start', async ($, on) => {
     const s = session($, on, { reply: 'debug', env: { CLAUDE_CODE_EFFORT_LEVEL: 'low' } })
     await s.start()
-    expect((await s.say('it crashes', { model: 'opus', effort: 'low' })).effort).toBe('low')
+    expect((await s.say('it crashes', { model: 'claude-opus-5-6', effort: 'low' })).effort).toBe('low')
     expect(s.seen.asked.length).toBe(0)
   })
 })
@@ -254,7 +322,7 @@ describe('/autogear', () => {
 
   test('on after an effort change takes the new effort as normal', async ($, on) => {
     const s = session($, on, { reply: 'debug' })
-    const max = { model: 'opus', effort: 'max' }
+    const max = { model: 'claude-opus-5-6', effort: 'max' }
     await s.start()
     await s.say('it crashes')
     await s.say('again', max)
@@ -268,7 +336,7 @@ describe('/autogear', () => {
     const s = session($, on, { reply: 'debug', env: { CLAUDE_CODE_EFFORT_LEVEL: 'low' } })
     await s.start()
     expect(await s.run('on')).toContain('CLAUDE_CODE_EFFORT_LEVEL')
-    expect((await s.say('it crashes', { model: 'opus', effort: 'low' })).effort).toBe('low')
+    expect((await s.say('it crashes', { model: 'claude-opus-5-6', effort: 'low' })).effort).toBe('low')
   })
 
   test('off then on cannot beat the effort variable either', async ($, on) => {
@@ -276,7 +344,7 @@ describe('/autogear', () => {
     await s.start()
     await s.run('off')
     await s.run('on')
-    expect((await s.say('it crashes', { model: 'opus', effort: 'low' })).effort).toBe('low')
+    expect((await s.say('it crashes', { model: 'claude-opus-5-6', effort: 'low' })).effort).toBe('low')
     expect(s.seen.asked.length).toBe(0)
   })
 
@@ -287,14 +355,16 @@ describe('/autogear', () => {
   })
 })
 
-test('/clear goes back to the code gear', async ($, on) => {
-  const s = session($, on, { reply: 'debug' })
-  await s.start()
-  await s.say('it crashes')
-  await $.session.end({ reason: 'clear', sessionId: 'x', resume: { id: 'x' } } as any)
-  s.seen.reply = 'same'
-  expect((await s.say('ok')).effort).toBe('medium')
-})
+for (const reason of ['clear', 'resume']) {
+  test(`/${reason} goes back to the code gear`, async ($, on) => {
+    const s = session($, on, { reply: 'debug' })
+    await s.start()
+    await s.say('it crashes')
+    await $.session.end({ reason, sessionId: 'x', resume: { id: 'x' } } as any)
+    s.seen.reply = 'same'
+    expect((await s.say('ok')).effort).toBe('medium')
+  })
+}
 
 describe('what the person sees', () => {
   const at = { model: 'claude-opus-5-6', effort: 'medium' }
@@ -350,6 +420,11 @@ describe('what the person sees', () => {
     await s.say('build three modules', at)
     for (const agentId of ['a1', 'a2']) await s.step({ model: 'claude-sonnet-5-6', effort: 'medium', agentId })
     expect(await s.shown()).toBe('⚙ parallel · Opus 5.6 · medium  ⇉ 2 agents · Sonnet 5.6 · medium')
+    await s.run('off')
+    expect(await s.shown()).toBe('')
+    await s.run('on')
+    expect(await s.shown()).toBe('⇉ 2 agents · Sonnet 5.6 · medium')
+    await s.say('go on', at)
     await $.turn.complete({ turnId: 'x', agentId: 'a1', reason: 'answer', text: '', durationMs: 1 } as any)
     expect(await s.shown()).toBe('⚙ parallel · Opus 5.6 · medium  ⇉ 1 agent · Sonnet 5.6 · medium')
     await $.turn.complete({ turnId: 'y', agentId: 'a2', reason: 'aborted', text: '', durationMs: 1 } as any)
@@ -403,7 +478,7 @@ describe('a message typed while Claude works', () => {
     await s.say('it crashes')
     s.seen.reply = 'review'
     await $.prompt.submit({ text: 'also check the diff', wait: false, turnId: 't1', origin: { kind: 'composer' } } as any)
-    expect((await s.step({ model: 'opus', effort: 'medium', index: 4 })).effort).toBe('high')
+    expect((await s.step({ model: 'claude-opus-5-6', effort: 'medium', index: 4 })).effort).toBe('high')
     expect(s.seen.asked.length).toBe(1)
   })
 
@@ -414,8 +489,17 @@ describe('a message typed while Claude works', () => {
     s.seen.reply = 'review'
     await $.prompt.submit({ text: 'check the diff', wait: true, turnId: 't1', origin: { kind: 'composer' } } as any)
     await $.turn.start({ text: 'check the diff', turnId: 't9' })
-    expect((await s.step({ model: 'opus', effort: 'medium' })).effort).toBe('low')
+    expect((await s.step({ model: 'claude-opus-5-6', effort: 'medium' })).effort).toBe('low')
     expect(s.seen.asked.length).toBe(2)
+  })
+
+  test('is code, not parallel, when it is too late to add the note on splitting', async ($, on) => {
+    const s = session($, on, { reply: 'parallel' })
+    await s.start()
+    s.seen.model = 'claude-opus-5-6'
+    await $.turn.start({ text: 'build two apps', turnId: 't9' })
+    await s.step({ model: 'claude-opus-5-6', effort: 'medium' })
+    expect(await s.shown()).toBe('⚙ code · Opus 5.6 · medium')
   })
 })
 

@@ -13,6 +13,8 @@ const CODE = 'Rename the variable x to count in: `let x = 1`. Reply with the cod
 
 const main = run => run.steps.filter(s => s.agent === null)
 const efforts = run => run.turns.map(t => t.steps.find(s => s.agent === null)?.effort ?? null)
+// Each request reads everything the one before it read or wrote.
+const keptCache = run => main(run).every((s, i, all) => i === 0 || s.read >= all[i - 1].read + all[i - 1].write - 50)
 const same = (got, want) => [JSON.stringify(got) === JSON.stringify(want), `got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`]
 
 const CHECKS = {
@@ -20,18 +22,18 @@ const CHECKS = {
     const run = await runSession({ messages: [CODE, DEBUG, PLAN, REVIEW, 'ok, continue'] })
     const [ok, why] = same(efforts(run), ['medium', 'high', 'high', 'low', 'low'])
     const steps = main(run)
-    const kept = steps.slice(1).every((s, i) => s.read >= steps[i].read + steps[i].write - 50)
     const oneModel = new Set(steps.map(s => s.model)).size === 1
-    return [ok && kept && oneModel, `${why}; cache ${steps.map(s => `${s.read}+${s.write}`).join(' ')}`, run]
+    return [ok && keptCache(run) && oneModel, `${why}; cache ${steps.map(s => `${s.read}+${s.write}`).join(' ')}`, run]
   },
   'main chat on Sonnet': async () => {
     const run = await runSession({ model: 'sonnet', messages: [DEBUG, REVIEW] })
     const [ok, why] = same(efforts(run), ['high', 'low'])
-    return [ok && main(run).every(s => s.model.includes('sonnet')), why, run]
+    return [ok && keptCache(run) && main(run).every(s => s.model.includes('sonnet')), why, run]
   },
   'main chat on Haiku': async () => {
     const run = await runSession({ model: 'haiku', messages: [DEBUG, REVIEW] })
-    return [...same(efforts(run), ['high', 'low']), run]
+    const [ok, why] = same(efforts(run), ['high', 'low'])
+    return [ok && keptCache(run), why, run]
   },
   'session at xhigh shifts down for code': async () => {
     const run = await runSession({ effort: 'xhigh', messages: [CODE] })
@@ -40,6 +42,18 @@ const CHECKS = {
   '/effort pauses': async () => {
     const run = await runSession({ messages: [CODE, '/effort high', REVIEW, CODE] })
     return [...same(efforts(run), ['medium', null, 'high', 'high']), run]
+  },
+  '/effort to the level the session is at pauses too': async () => {
+    const run = await runSession({ messages: [DEBUG, '/effort medium', DEBUG] })
+    return [...same(efforts(run), ['high', null, 'medium']), run]
+  },
+  '/effort before the first message is kept': async () => {
+    const run = await runSession({ messages: ['/effort max', CODE] })
+    return [...same(efforts(run), [null, 'max']), run]
+  },
+  'an older model is left alone': async () => {
+    const run = await runSession({ model: 'claude-sonnet-4-6', messages: [DEBUG] })
+    return [...same(efforts(run), ['medium']), run]
   },
   '/model does not pause': async () => {
     const run = await runSession({ messages: [CODE, '/model sonnet', REVIEW] })

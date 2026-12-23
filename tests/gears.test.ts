@@ -1,6 +1,16 @@
 import { describe, expect, test } from 'claude-code/testing'
 
-import { GEARS, agentsText, changeText, judge, modelName, parseLabel, sourceOf, statusText } from '../hooks/gears'
+import {
+  GEARS,
+  agentsText,
+  changeText,
+  judge,
+  keepsCache,
+  modelName,
+  parseLabel,
+  sourceOf,
+  statusText,
+} from '../hooks/gears'
 
 describe('the table', () => {
   test('has the five gears at their levels', () => {
@@ -106,10 +116,20 @@ describe('what the person sees', () => {
     expect(modelName('my-gateway/model')).toBe('my-gateway/model')
   })
 
+  test('only models that keep their cache are shifted', () => {
+    for (const id of ['claude-opus-5-5', 'claude-opus-5-6[1m]', 'claude-sonnet-5-5', 'claude-haiku-5-5-20261001', 'claude-fable-5-1', 'claude-opus-6', 'claude-opus-5-10']) {
+      expect([id, keepsCache(id)]).toEqual([id, true])
+    }
+    for (const id of ['claude-opus-5', 'claude-opus-4-8', 'claude-sonnet-5', 'claude-sonnet-4-6', 'claude-haiku-4-5-20251001', 'claude-fable-5', 'claude-opus-4-20250514', 'my-gateway/model', '']) {
+      expect([id, keepsCache(id)]).toEqual([id, false])
+    }
+  })
+
   test('the status line has gear, model and effort', () => {
     expect(statusText('debug', opus, null)).toBe('⚙ debug · Opus 5.6 · high')
     expect(statusText('code', opus, 'effort')).toBe('⚙ autogear paused')
     expect(statusText('code', opus, 'env')).toBe('⚙ autogear paused')
+    expect(statusText(null, 'claude-opus-5', 'model')).toBe('⚙ autogear paused on Opus 5')
     expect(statusText('code', opus, 'off')).toBe(undefined)
     expect(statusText(null, opus, null)).toBe(undefined)
   })

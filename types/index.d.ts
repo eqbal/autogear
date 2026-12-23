@@ -3,6 +3,9 @@ export type Gear = 'plan' | 'debug' | 'review' | 'code' | 'parallel'
 /** Why autogear is not shifting; null while it is. */
 export type Pause = 'off' | 'effort' | 'env' | null
 
+/** A pause as the person sees it; 'model' is an older model, which autogear leaves alone. */
+export type ShownPause = Pause | 'model'
+
 /** The model and effort the session runs at when autogear leaves it alone. */
 export type Seen = { model: string; effort: string } | null
 
@@ -16,7 +19,7 @@ export type Car = { gear: Gear; pause: Pause; seen: Seen; last: Last | null }
 export type View = {
   gear: Gear | null
   model: string
-  pause: Pause
+  pause: ShownPause
   agents: { id: string; model: string; effort?: string }[]
 }
 
