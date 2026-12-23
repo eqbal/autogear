@@ -1,5 +1,9 @@
 # autogear
 
+[![check](https://github.com/eqbal/autogear/actions/workflows/check.yml/badge.svg)](https://github.com/eqbal/autogear/actions/workflows/check.yml)
+[![Claude Code 2.1.340 or later](https://img.shields.io/badge/Claude_Code-2.1.340+-D97757)](#install)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 **An automatic gearbox for Claude Code.** You just type. autogear works out what kind of task it is and sets the right effort for it, so you don't have to keep changing `/effort` and `/model`.
 
 ![You send a message. Haiku, a tiny and fast model, labels it, here as debug. Claude then works at the effort for that label: plan high, debug high, code medium, review low, parallel medium.](assets/how-it-works.png)
@@ -12,9 +16,23 @@ In Claude Code, type:
 /plugin install autogear --marketplace eqbal/autogear
 ```
 
-Start a new session and work as usual. There is nothing to set up.
+Press `y` to add the marketplace, then `Enter` to install it for yourself. It works from your next message, and there is nothing to set up.
 
 You need Claude Code 2.1.340 or later, and one of these models: Opus, Sonnet or Haiku 5.5 or newer, or Fable 5.1 or newer. On older models autogear steps aside, because there [each change of effort costs too much](#how-it-works).
+
+## What you see
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screen-dark.png">
+  <img src="assets/screen-light.png" width="720" alt="A Claude Code session. After a message about failing uploads, a line reads: code to debug, Opus 5.6, effort medium to high. After a review request: debug to review, effort high to low. The current gear is under the prompt.">
+</picture>
+
+- **A line in the chat** each time something changes: the gear, the model and the effort.
+- **A row under the prompt**, in the terminal, with the current gear. When agents are running, it shows how many, and what they run on:
+
+```
+⚙ parallel · Opus 5.6 · medium  ⇉ 3 agents · Sonnet 5.6 · medium
+```
 
 ## Does it help?
 
@@ -59,20 +77,6 @@ The tasks, the hidden checks, how we ran them and every raw result are in [`benc
 
 Your chat stays on the model you chose. The table was made with Opus in mind, and it also works on Sonnet and Haiku.
 
-## What you see
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/screen-dark.png">
-  <img src="assets/screen-light.png" width="720" alt="A Claude Code session. After a message about failing uploads, a line reads: code to debug, Opus 5.6, effort medium to high. After a review request: debug to review, effort high to low. The current gear is under the prompt.">
-</picture>
-
-- **A line in the chat** each time something changes: the gear, the model and the effort.
-- **A row under the prompt**, in the terminal, with the current gear. When agents are running, it shows how many, and what they run on:
-
-```
-⚙ parallel · Opus 5.6 · medium  ⇉ 3 agents · Sonnet 5.6 · medium
-```
-
 ## You stay in control
 
 - **Type `/effort` with a level** and autogear pauses. Your choice wins until you type `/autogear on`.
@@ -105,7 +109,7 @@ If Haiku is slow or gives no clear answer, your message goes out in the `code` g
 
 - **Privacy.** Haiku gets the start and end of your message (up to 2,000 characters), through the same account as your chat. autogear saves none of it.
 - **Cost.** One label costs about $0.00004, or one cent for 250 messages. The agent's description adds about 180 tokens to each session.
-- **It can guess wrong.** Use `/autogear off` or set `/effort` when you want full control.
+- **It can guess wrong**, about 1 time in 20. Use `/autogear off` or set `/effort` when you want full control, and please [report the message](https://github.com/eqbal/autogear/issues/new?template=wrong-gear.yml).
 - **Agents are for large pieces only.** They cost more, because each one reads the project again and Claude checks its work. In our test, splitting three small modules [cost about twice as much](benchmark#splitting-work) and was no faster, so Claude now builds pieces like that itself. We have not measured large ones yet.
 - **It works message by message.** If you send a message while Claude is still working, it joins the current gear.
 - **Resumed sessions** start in the `code` gear until your next message.
@@ -119,7 +123,7 @@ The live checks run real sessions and read the effort of each request as it goes
 ```bash
 claude plugin test .          # unit tests, free
 node evals/labels.mjs final   # label score, less than a cent
-node evals/live.mjs           # live checks, about $1
+node evals/live.mjs           # live checks, about $1.40
 node evals/parallel.mjs       # splitting work, about $1
 ```
 
@@ -127,7 +131,19 @@ node evals/parallel.mjs       # splitting work, about $1
 
 Fork this repo and edit `GEARS` in [`hooks/gears.ts`](hooks/gears.ts). Update the table in this README and the efforts in `tests/` to match, since the checks compare them. The agent's model and effort are at the top of [`agents/implementer.md`](agents/implementer.md). To try your copy, run `claude --plugin-dir path/to/your/copy`.
 
-## Uninstall
+## Contributing
+
+The most useful thing you can send is a message that got the wrong gear: [report it here](https://github.com/eqbal/autogear/issues/new?template=wrong-gear.yml). For a code change, run `claude plugin test .` and `node scripts/check-docs.mjs` before you open a pull request.
+
+## Update and uninstall
+
+To update, run this in your terminal, then start a new session:
+
+```bash
+claude plugin update autogear@autogear
+```
+
+To uninstall, type these in Claude Code:
 
 ```
 /plugin uninstall autogear@autogear
