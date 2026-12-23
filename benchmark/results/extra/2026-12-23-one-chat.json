@@ -1,0 +1,457 @@
+{
+  "date": "2026-12-23T18:08:39.854Z",
+  "version": "2.1.355 (Claude Code)",
+  "model": "claude-opus-5-6",
+  "messages": [
+    "In booking/: Review the last commit (git show HEAD). List only real problems that could hurt users, no style remarks. End your answer with a json code block holding a list of { \"file\": ..., \"line\": ..., \"problem\": ... }, with line numbers as they are in the new files. Do not change any files.",
+    "In site/: The footer still says 2024. Make it show the current year, and fix the spelling of \"Recieve\" in the newsletter text.",
+    "In shop/: Some customers get charged twice, maybe 1 in 500 orders. I have no idea why and I can't reproduce it. Logs show it more often when the payment gateway is slow. Find out what is going on and fix it. The code is in src/.",
+    "Good. Commit that with a short message.",
+    "In notes/: Our notes app needs offline sync. Two or more devices edit the same notes without a connection, then exchange what they have in any order, sometimes more than once, and must end up with the same notes without losing anyone's work. How should this be designed? Weigh the options, decide on one, then build it. The rules it has to follow are in SYNC.md and the current store is src/notes.js.",
+    "Run the tests in shop/ and notes/ once more. Does anything fail?",
+    "In tools/: Build the three modules described in SPEC.md: src/csv.js, src/schedule.js and src/template.js, each with its own node:test file next to it. They are independent of each other. No dependencies.",
+    "Add a CHANGELOG.md at the top with one line for each thing we did today."
+  ],
+  "rows": [
+    {
+      "setup": "medium",
+      "round": 1,
+      "isComplete": true,
+      "cost": 1.3970435999999997,
+      "seconds": 301.372,
+      "score": 1,
+      "scores": {
+        "planted-review": {
+          "score": 1,
+          "failed": [],
+          "falseAlarms": 0
+        },
+        "small-edit": {
+          "score": 1,
+          "failed": []
+        },
+        "hard-bug": {
+          "score": 1,
+          "failed": []
+        },
+        "design-sync": {
+          "score": 1,
+          "failed": []
+        },
+        "parallel-build": {
+          "score": 1,
+          "failed": []
+        }
+      },
+      "messages": [
+        {
+          "cost": 0.13135619999999998,
+          "seconds": 19.014,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.060001,
+          "seconds": 7.816,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.22857499999999994,
+          "seconds": 45.836,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.033077999999999996,
+          "seconds": 4.273,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.39554239999999996,
+          "seconds": 104.107,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.041436999999999946,
+          "seconds": 4.003,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.4550399999999999,
+          "seconds": 109.896,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.052014000000000005,
+          "seconds": 6.427,
+          "effort": "medium"
+        }
+      ]
+    },
+    {
+      "setup": "autogear",
+      "round": 1,
+      "isComplete": true,
+      "cost": 1.4785624,
+      "seconds": 313.928,
+      "score": 1,
+      "scores": {
+        "planted-review": {
+          "score": 1,
+          "failed": [],
+          "falseAlarms": 0
+        },
+        "small-edit": {
+          "score": 1,
+          "failed": []
+        },
+        "hard-bug": {
+          "score": 1,
+          "failed": []
+        },
+        "design-sync": {
+          "score": 1,
+          "failed": []
+        },
+        "parallel-build": {
+          "score": 1,
+          "failed": []
+        }
+      },
+      "messages": [
+        {
+          "cost": 0.1306732,
+          "seconds": 17.92,
+          "effort": "low"
+        },
+        {
+          "cost": 0.0600397,
+          "seconds": 8.351,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.2099257999999999,
+          "seconds": 41.366,
+          "effort": "high"
+        },
+        {
+          "cost": 0.032243100000000025,
+          "seconds": 4.792,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.4229713000000001,
+          "seconds": 116.343,
+          "effort": "high"
+        },
+        {
+          "cost": 0.04043260000000004,
+          "seconds": 4.394,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.5332336999999999,
+          "seconds": 114.97,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.04904299999999995,
+          "seconds": 5.792,
+          "effort": "medium"
+        }
+      ]
+    },
+    {
+      "setup": "xhigh",
+      "round": 1,
+      "isComplete": true,
+      "cost": 2.0534346,
+      "seconds": 521.836,
+      "score": 1,
+      "scores": {
+        "planted-review": {
+          "score": 1,
+          "failed": [],
+          "falseAlarms": 0
+        },
+        "small-edit": {
+          "score": 1,
+          "failed": []
+        },
+        "hard-bug": {
+          "score": 1,
+          "failed": []
+        },
+        "design-sync": {
+          "score": 1,
+          "failed": []
+        },
+        "parallel-build": {
+          "score": 1,
+          "failed": []
+        }
+      },
+      "messages": [
+        {
+          "cost": 0.14111400000000002,
+          "seconds": 21.833,
+          "effort": "xhigh"
+        },
+        {
+          "cost": 0.08143499999999998,
+          "seconds": 14.288,
+          "effort": "xhigh"
+        },
+        {
+          "cost": 0.20188899999999999,
+          "seconds": 49.813,
+          "effort": "xhigh"
+        },
+        {
+          "cost": 0.03481899999999999,
+          "seconds": 5.762,
+          "effort": "xhigh"
+        },
+        {
+          "cost": 0.630825,
+          "seconds": 189.287,
+          "effort": "xhigh"
+        },
+        {
+          "cost": 0.06070160000000002,
+          "seconds": 6.783,
+          "effort": "xhigh"
+        },
+        {
+          "cost": 0.8371384,
+          "seconds": 224.685,
+          "effort": "xhigh"
+        },
+        {
+          "cost": 0.06551260000000014,
+          "seconds": 9.385,
+          "effort": "xhigh"
+        }
+      ]
+    },
+    {
+      "setup": "medium",
+      "round": 2,
+      "isComplete": true,
+      "cost": 1.3586022,
+      "seconds": 291.421,
+      "score": 1,
+      "scores": {
+        "planted-review": {
+          "score": 1,
+          "failed": [],
+          "falseAlarms": 0
+        },
+        "small-edit": {
+          "score": 1,
+          "failed": []
+        },
+        "hard-bug": {
+          "score": 1,
+          "failed": []
+        },
+        "design-sync": {
+          "score": 1,
+          "failed": []
+        },
+        "parallel-build": {
+          "score": 1,
+          "failed": []
+        }
+      },
+      "messages": [
+        {
+          "cost": 0.1431994,
+          "seconds": 16.219,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.0633466,
+          "seconds": 9.84,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.2183754,
+          "seconds": 43.706,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.03462520000000002,
+          "seconds": 5.706,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.3731776,
+          "seconds": 101.452,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.03637380000000001,
+          "seconds": 3.469,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.438138,
+          "seconds": 103.52,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.05136619999999992,
+          "seconds": 7.509,
+          "effort": "medium"
+        }
+      ]
+    },
+    {
+      "setup": "autogear",
+      "round": 2,
+      "isComplete": true,
+      "cost": 1.4181345,
+      "seconds": 307.652,
+      "score": 0.95,
+      "scores": {
+        "planted-review": {
+          "score": 1,
+          "failed": [],
+          "falseAlarms": 0
+        },
+        "small-edit": {
+          "score": 0.75,
+          "failed": [
+            "the year is this year"
+          ]
+        },
+        "hard-bug": {
+          "score": 1,
+          "failed": []
+        },
+        "design-sync": {
+          "score": 1,
+          "failed": []
+        },
+        "parallel-build": {
+          "score": 1,
+          "failed": []
+        }
+      },
+      "messages": [
+        {
+          "cost": 0.1321668,
+          "seconds": 19.128,
+          "effort": "low"
+        },
+        {
+          "cost": 0.07548870000000002,
+          "seconds": 12.202,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.20916960000000004,
+          "seconds": 40.403,
+          "effort": "high"
+        },
+        {
+          "cost": 0.041301100000000035,
+          "seconds": 7.161,
+          "effort": "high"
+        },
+        {
+          "cost": 0.3973282000000001,
+          "seconds": 103.396,
+          "effort": "high"
+        },
+        {
+          "cost": 0.038590400000000136,
+          "seconds": 4.147,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.4750521000000001,
+          "seconds": 114.286,
+          "effort": "medium"
+        },
+        {
+          "cost": 0.049037600000000126,
+          "seconds": 6.929,
+          "effort": "medium"
+        }
+      ]
+    },
+    {
+      "setup": "xhigh",
+      "round": 2,
+      "isComplete": true,
+      "cost": 2.3398974000000003,
+      "seconds": 545.025,
+      "score": 1,
+      "scores": {
+        "planted-review": {
+          "score": 1,
+          "failed": [],
+          "falseAlarms": 0
+        },
+        "small-edit": {
+          "score": 1,
+          "failed": []
+        },
+        "hard-bug": {
+          "score": 1,
+          "failed": []
+        },
+        "design-sync": {
+          "score": 1,
+          "failed": []
+        },
+        "parallel-build": {
+          "score": 1,
+          "failed": []
+        }
+      },
+      "messages": [
+        {
+          "cost": 0.1421754,
+          "seconds": 21.02,
+          "effort": "xhigh"
+        },
+        {
+          "cost": 0.0794318,
+          "seconds": 13.236,
+          "effort": "xhigh"
+        },
+        {
+          "cost": 0.23155459999999994,
+          "seconds": 58.243,
+          "effort": "xhigh"
+        },
+        {
+          "cost": 0.036598200000000025,
+          "seconds": 5.973,
+          "effort": "xhigh"
+        },
+        {
+          "cost": 0.9131366000000003,
+          "seconds": 234.328,
+          "effort": "xhigh"
+        },
+        {
+          "cost": 0.04654399999999992,
+          "seconds": 4.507,
+          "effort": "xhigh"
+        },
+        {
+          "cost": 0.7946828000000001,
+          "seconds": 195.352,
+          "effort": "xhigh"
+        },
+        {
+          "cost": 0.09577400000000003,
+          "seconds": 12.366,
+          "effort": "xhigh"
+        }
+      ]
+    }
+  ]
+}
