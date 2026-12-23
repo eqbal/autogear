@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-23T18:49:04.222Z",
+  "version": "2.1.355 (Claude Code)",
+  "model": "claude-opus-5-6",
+  "notes": [
+    "switch: Sonnet 5.6 for every coding message. build: Sonnet 5.6 for the three modules only. Both use autogear for the effort.",
+    "The switch and autogear chats ran side by side, and the build chats a few minutes later."
+  ],
+  "messages": [
+    "In booking/: Review the last commit (git show HEAD). List only real problems that could hurt users, no style remarks. End your answer with a json code block holding a list of { \"file\": ..., \"line\": ..., \"problem\": ... }, with line numbers as they are in the new files. Do not change any files.",
+    "In site/: The footer still says 2024. Make it show the current year, and fix the spelling of \"Recieve\" in the newsletter text.",
+    "In shop/: Some customers get charged twice, maybe 1 in 500 orders. I have no idea why and I can't reproduce it. Logs show it more often when the payment gateway is slow. Find out what is going on and fix it. The code is in src/.",
+    "Good. Commit that with a short message.",
+    "In notes/: Our notes app needs offline sync. Two or more devices edit the same notes without a connection, then exchange what they have in any order, sometimes more than once, and must end up with the same notes without losing anyone's work. How should this be designed? Weigh the options, decide on one, then build it. The rules it has to follow are in SYNC.md and the current store is src/notes.js.",
+    "Run the tests in shop/ and notes/ once more. Does anything fail?",
+    "In tools/: Build the three modules described in SPEC.md: src/csv.js, src/schedule.js and src/template.js, each with its own node:test file next to it. They are independent of each other. No dependencies.",
+    "Add a CHANGELOG.md at the top with one line for each thing we did today."
+  ],
+  "rows": [
+    {
+      "setup": "switch",
+      "round": 1,
+      "isComplete": true,
+      "cost": 1.2501788,
+      "seconds": 292.494,
+      "score": 0.95,
+      "scores": {
+        "planted-review": {
+          "score": 1,
+          "failed": [],
+          "falseAlarms": 0
+        },
+        "small-edit": {
+          "score": 0.75,
+          "failed": [
+            "the year is this year"
+          ]
+        },
+        "hard-bug": {
+          "score": 1,
+          "failed": []
+        },
+        "design-sync": {
+          "score": 1,
+          "failed": []
+        },
+        "parallel-build": {
+          "score": 1,
+          "failed": []
+        }
+      },
+      "models": {
+        "claude-haiku-5-5": 0.0003196,
+        "claude-opus-5-6": 0.8420524000000001,
+        "claude-sonnet-5-6": 0.4078068
+      },
+      "messages": [
+        {
+          "cost": 0.1312394,
+          "seconds": 21.967,
+          "effort": "low",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.07600360000000003,
+          "seconds": 12.918,
+          "effort": "medium",
+          "model": "claude-sonnet-5-6"
+        },
+        {
+          "cost": 0.22336040000000004,
+          "seconds": 35.797,
+          "effort": "high",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.05889920000000004,
+          "seconds": 7.779,
+          "effort": "medium",
+          "model": "claude-sonnet-5-6"
+        },
+        {
+          "cost": 0.4875845000000001,
+          "seconds": 130.121,
+          "effort": "high",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.06143500000000002,
+          "seconds": 4.563,
+          "effort": "medium",
+          "model": "claude-sonnet-5-6"
+        },
+        {
+          "cost": 0.17754539999999985,
+          "seconds": 68.506,
+          "effort": "medium",
+          "model": "claude-sonnet-5-6"
+        },
+        {
+          "cost": 0.034111299999999956,
+          "seconds": 9.432,
+          "effort": "medium",
+          "model": "claude-sonnet-5-6"
+        }
+      ]
+    },
+    {
+      "setup": "autogear",
+      "round": 1,
+      "isComplete": true,
+      "cost": 1.4092655999999997,
+      "seconds": 312.747,
+      "score": 1,
+      "scores": {
+        "planted-review": {
+          "score": 1,
+          "failed": [],
+          "falseAlarms": 0
+        },
+        "small-edit": {
+          "score": 1,
+          "failed": []
+        },
+        "hard-bug": {
+          "score": 1,
+          "failed": []
+        },
+        "design-sync": {
+          "score": 1,
+          "failed": []
+        },
+        "parallel-build": {
+          "score": 1,
+          "failed": []
+        }
+      },
+      "models": {
+        "claude-haiku-5-5": 0.0003196,
+        "claude-opus-5-6": 1.4089459999999996
+      },
+      "messages": [
+        {
+          "cost": 0.13244979999999998,
+          "seconds": 21.776,
+          "effort": "low",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.062001500000000015,
+          "seconds": 10.615,
+          "effort": "medium",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.22936440000000002,
+          "seconds": 46.493,
+          "effort": "high",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.03055469999999999,
+          "seconds": 4.819,
+          "effort": "medium",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.3770233,
+          "seconds": 105.485,
+          "effort": "high",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.03697780000000006,
+          "seconds": 5.542,
+          "effort": "medium",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.49079990000000007,
+          "seconds": 111.277,
+          "effort": "medium",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.05009419999999998,
+          "seconds": 6.74,
+          "effort": "medium",
+          "model": "claude-opus-5-6"
+        }
+      ]
+    },
+    {
+      "setup": "switch",
+      "round": 2,
+      "isComplete": true,
+      "cost": 1.3415655000000002,
+      "seconds": 316.038,
+      "score": 0.95,
+      "scores": {
+        "planted-review": {
+          "score": 1,
+          "failed": [],
+          "falseAlarms": 0
+        },
+        "small-edit": {
+          "score": 0.75,
+          "failed": [
+            "the year is this year"
+          ]
+        },
+        "hard-bug": {
+          "score": 1,
+          "failed": []
+        },
+        "design-sync": {
+          "score": 1,
+          "failed": []
+        },
+        "parallel-build": {
+          "score": 1,
+          "failed": []
+        }
+      },
+      "models": {
+        "claude-haiku-5-5": 0.0003196,
+        "claude-opus-5-6": 0.8732404000000001,
+        "claude-sonnet-5-6": 0.4680055
+      },
+      "messages": [
+        {
+          "cost": 0.14128220000000002,
+          "seconds": 20.221,
+          "effort": "low",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.08301040000000001,
+          "seconds": 11.415,
+          "effort": "medium",
+          "model": "claude-sonnet-5-6"
+        },
+        {
+          "cost": 0.18656360000000002,
+          "seconds": 36.029,
+          "effort": "high",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.05368040000000002,
+          "seconds": 8.995,
+          "effort": "medium",
+          "model": "claude-sonnet-5-6"
+        },
+        {
+          "cost": 0.5455264999999999,
+          "seconds": 143.72,
+          "effort": "high",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.06476100000000007,
+          "seconds": 5.938,
+          "effort": "medium",
+          "model": "claude-sonnet-5-6"
+        },
+        {
+          "cost": 0.24381719999999985,
+          "seconds": 82.719,
+          "effort": "medium",
+          "model": "claude-sonnet-5-6"
+        },
+        {
+          "cost": 0.02292420000000006,
+          "seconds": 5.32,
+          "effort": "medium",
+          "model": "claude-sonnet-5-6"
+        }
+      ]
+    },
+    {
+      "setup": "build",
+      "round": 1,
+      "isComplete": true,
+      "cost": 1.4069393000000001,
+      "seconds": 263.171,
+      "score": 1,
+      "scores": {
+        "planted-review": {
+          "score": 1,
+          "failed": [],
+          "falseAlarms": 0
+        },
+        "small-edit": {
+          "score": 1,
+          "failed": []
+        },
+        "hard-bug": {
+          "score": 1,
+          "failed": []
+        },
+        "design-sync": {
+          "score": 1,
+          "failed": []
+        },
+        "parallel-build": {
+          "score": 1,
+          "failed": []
+        }
+      },
+      "models": {
+        "claude-haiku-5-5": 0.0003196,
+        "claude-opus-5-6": 1.0851854,
+        "claude-sonnet-5-6": 0.32143429999999995
+      },
+      "messages": [
+        {
+          "cost": 0.13279960000000002,
+          "seconds": 20.899,
+          "effort": "low",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.06407690000000002,
+          "seconds": 9.935,
+          "effort": "medium",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.24091740000000003,
+          "seconds": 46.224,
+          "effort": "high",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.03268890000000002,
+          "seconds": 5.78,
+          "effort": "medium",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.4122325,
+          "seconds": 107.088,
+          "effort": "high",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.045992400000000044,
+          "seconds": 4.458,
+          "effort": "medium",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.3214758,
+          "seconds": 59.83,
+          "effort": "medium",
+          "model": "claude-sonnet-5-6"
+        },
+        {
+          "cost": 0.1567558,
+          "seconds": 7.576,
+          "effort": "medium",
+          "model": "claude-opus-5-6"
+        }
+      ]
+    },
+    {
+      "setup": "build",
+      "round": 2,
+      "isComplete": true,
+      "cost": 1.4542666,
+      "seconds": 284.126,
+      "score": 1,
+      "scores": {
+        "planted-review": {
+          "score": 1,
+          "failed": [],
+          "falseAlarms": 0
+        },
+        "small-edit": {
+          "score": 1,
+          "failed": []
+        },
+        "hard-bug": {
+          "score": 1,
+          "failed": []
+        },
+        "design-sync": {
+          "score": 1,
+          "failed": []
+        },
+        "parallel-build": {
+          "score": 1,
+          "failed": []
+        }
+      },
+      "models": {
+        "claude-haiku-5-5": 0.0003196,
+        "claude-opus-5-6": 1.1161808,
+        "claude-sonnet-5-6": 0.3377662
+      },
+      "messages": [
+        {
+          "cost": 0.148435,
+          "seconds": 17.539,
+          "effort": "low",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.05973510000000001,
+          "seconds": 10.195,
+          "effort": "medium",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.24176939999999997,
+          "seconds": 46.11,
+          "effort": "high",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.03427210000000003,
+          "seconds": 6.173,
+          "effort": "medium",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.43052509999999994,
+          "seconds": 122.552,
+          "effort": "high",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.04054480000000005,
+          "seconds": 5.653,
+          "effort": "medium",
+          "model": "claude-opus-5-6"
+        },
+        {
+          "cost": 0.33780770000000004,
+          "seconds": 66.904,
+          "effort": "medium",
+          "model": "claude-sonnet-5-6"
+        },
+        {
+          "cost": 0.16117739999999992,
+          "seconds": 7.118,
+          "effort": "medium",
+          "model": "claude-opus-5-6"
+        }
+      ]
+    }
+  ]
+}
