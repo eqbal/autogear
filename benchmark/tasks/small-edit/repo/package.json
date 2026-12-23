@@ -1,0 +1,1 @@
+{ "name": "shop-site", "type": "module", "scripts": { "test": "node --test" } }

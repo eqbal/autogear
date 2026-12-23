@@ -1,0 +1,1 @@
+Review the last commit (git show HEAD). List only real problems that could hurt users, no style remarks. End your answer with a json code block holding a list of { "file": ..., "line": ..., "problem": ... }, with line numbers as they are in the new files. Do not change any files.

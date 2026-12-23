@@ -1,0 +1,1 @@
+Some customers get charged twice, maybe 1 in 500 orders. I have no idea why and I can't reproduce it. Logs show it more often when the payment gateway is slow. Find out what is going on and fix it. The code is in src/.
