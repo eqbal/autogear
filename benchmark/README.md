@@ -60,6 +60,33 @@ node benchmark/one-chat.mjs --rounds 1   # all three setups, about $5
 
 The results are in [`results/extra/`](results/extra).
 
+## Switching models
+
+autogear changes the effort and keeps the model. To see whether that is right, we ran the chat above in two more ways, with autogear setting the effort and `/model` moving some messages to Sonnet 5.6:
+
+| | Cost | Time | Chats with a mistake |
+|---|---|---|---|
+| Opus for everything (autogear) | $1.44 | 311 s | 1 of 3 |
+| Sonnet for the three modules only | $1.43 | 274 s | 0 of 2 |
+| Sonnet for all five coding messages | $1.30 | 304 s | 2 of 2 |
+
+Every mistake was the same failed check, the text of the footer in `small-edit`. We ran that task alone on Sonnet three more times, and it dropped the space in "© 2026 Acme" each time.
+
+In a new chat there is no earlier text to read again, so the price of the model counts in full. One task in each new chat, at `medium`, without the plugin:
+
+| Task | Opus 5.6 | Sonnet 5.6 |
+|---|---|---|
+| Three small modules | $0.61 | $0.32 |
+| Design, then build | $0.79 | $0.36 |
+| Hard bug | $0.29 | $0.17 |
+
+Sonnet passed every check in these six runs. So these tasks do not show what Opus is better at.
+
+```bash
+node benchmark/one-chat.mjs --rounds 1 --setups build,switch                                       # about $3
+node benchmark/run.mjs --runs 1 --setups medium --model claude-sonnet-5-6 --tasks hard-bug         # about $0.20
+```
+
 ## Splitting work
 
 We also built three small modules, much like `parallel-build`, with one Sonnet agent per module. We did this four times, on Opus 5.6 with Sonnet 5.6 agents.

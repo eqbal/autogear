@@ -11,7 +11,7 @@ You just type. It reads each message and sets the right effort for the task.
 [![Claude Code 2.1.340 or later](https://img.shields.io/badge/Claude_Code-2.1.340+-D97757)](#install)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[Install](#install) · [How it works](#how-it-works) · [Does it help?](#does-it-help) · [You stay in control](#you-stay-in-control) · [Questions](#questions)
+[Install](#install) · [How it works](#how-it-works) · [Does it change the model?](#does-it-change-the-model) · [Does it help?](#does-it-help) · [You stay in control](#you-stay-in-control) · [Questions](#questions)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/demo.png">
@@ -61,6 +61,24 @@ You always see what it does:
 ```
 ⚙ parallel · Opus 5.6 · medium  ⇉ 3 agents · Sonnet 5.6 · medium
 ```
+
+## Does it change the model?
+
+**No. It changes the effort and keeps your model, because switching models in a running chat gained little or nothing.** The goal is the best result for each message, so we tested both. This is the same chat of eight messages on Opus 5.6, with autogear setting the effort each time:
+
+| Coding is done by | Cost | Time | Chats with a mistake |
+|---|---|---|---|
+| **Your model, Opus (what autogear does)** | $1.44 | 311 s | 1 of 3 |
+| Sonnet, for the one big coding job | $1.43 | 274 s | 0 of 2 |
+| Sonnet, for every coding message | $1.30 | 304 s | 2 of 2 |
+
+- **Switching has a price.** The new model has to read the whole chat again. For one big job, that ate the whole saving. It was a little faster, but two chats are too few to be sure.
+- **Switching every time saved 10%, and made small mistakes.** Both chats failed the check of a footer edit. When we ran that edit alone, Sonnet wrote "© 2026Acme", without the space, 3 times out of 3.
+- **Large parallel pieces are the exception.** They go to Sonnet agents, which start with an empty chat of their own.
+
+**A new chat is different**, since there is nothing to read again. There, Sonnet 5.6 did our three biggest tasks for half the price of Opus 5.6, and passed the same checks. If you mostly build from clear instructions, start your chat on Sonnet. autogear works there too.
+
+These are small tests, two or three chats each. [All the numbers](benchmark#switching-models).
 
 ## Does it help?
 
@@ -113,15 +131,6 @@ The tasks, the hidden checks and every raw result are in [`benchmark/`](benchmar
 | Set `CLAUDE_CODE_EFFORT_LEVEL` | Stays out of the way |
 
 ## Questions
-
-<details>
-<summary><b>Why change the effort and not the model?</b></summary>
-
-<br>
-
-Claude Code keeps your conversation in a cache, so it does not pay full price for it again on each message. Changing the model throws that cache away. At list prices, moving a 100,000-token chat from Opus 5.6 to Sonnet 5.6 for one message only pays off if the answer is tens of thousands of tokens long. That almost never happens, so autogear leaves your model alone.
-
-</details>
 
 <details>
 <summary><b>Why does it pause on older models?</b></summary>
