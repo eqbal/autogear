@@ -1,0 +1,9 @@
+{
+  "name": "autogear",
+  "version": "0.1.0",
+  "description": "An automatic gearbox for Claude Code. It reads each message, works out the kind of task, and sets the right effort.",
+  "author": { "name": "Eqbal Eki" },
+  "license": "MIT",
+  "keywords": ["effort", "model", "cost", "routing", "agents"],
+  "types": "./types/index.d.ts"
+}

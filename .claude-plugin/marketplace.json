@@ -1,0 +1,6 @@
+{
+  "name": "autogear",
+  "description": "An automatic gearbox for Claude Code.",
+  "owner": { "name": "Eqbal Eki" },
+  "plugins": [{ "name": "autogear", "source": "./" }]
+}
