@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-23T17:16:33.659Z",
+  "version": "2.1.355 (Claude Code)",
+  "notes": [
+    "One more autogear round on the final version, made after the others. It is not in the README, since no other setup ran beside it."
+  ],
+  "rows": [
+    {
+      "task": "design-sync",
+      "setup": "autogear",
+      "run": 1,
+      "score": 1,
+      "failed": [],
+      "seconds": 192.449,
+      "cost": 0.737891,
+      "isError": false,
+      "effort": "high",
+      "agents": 0,
+      "models": {
+        "claude-haiku-5-5": 4.600000000000001e-05,
+        "claude-opus-5-6": 0.737845
+      }
+    },
+    {
+      "task": "hard-bug",
+      "setup": "autogear",
+      "run": 1,
+      "score": 1,
+      "failed": [],
+      "seconds": 58.482,
+      "cost": 0.30450889999999997,
+      "isError": false,
+      "effort": "high",
+      "agents": 0,
+      "models": {
+        "claude-haiku-5-5": 4.19e-05,
+        "claude-opus-5-6": 0.304467
+      }
+    },
+    {
+      "task": "parallel-build",
+      "setup": "autogear",
+      "run": 1,
+      "score": 1,
+      "failed": [],
+      "seconds": 172.819,
+      "cost": 0.8150334000000001,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-haiku-5-5": 4.1e-05,
+        "claude-opus-5-6": 0.8149924000000002
+      }
+    },
+    {
+      "task": "planted-review",
+      "setup": "autogear",
+      "run": 1,
+      "score": 1,
+      "failed": [],
+      "falseAlarms": 0,
+      "seconds": 16.363,
+      "cost": 0.1234671,
+      "isError": false,
+      "effort": "low",
+      "agents": 0,
+      "models": {
+        "claude-haiku-5-5": 4.25e-05,
+        "claude-opus-5-6": 0.1234246
+      }
+    },
+    {
+      "task": "small-edit",
+      "setup": "autogear",
+      "run": 1,
+      "score": 1,
+      "failed": [],
+      "seconds": 15.925,
+      "cost": 0.1294103,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-haiku-5-5": 3.770000000000001e-05,
+        "claude-opus-5-6": 0.1293726
+      }
+    }
+  ]
+}

@@ -1,51 +1,105 @@
 {
   "date": "2026-12-23T16:33:58.144Z",
   "version": "2.1.355 (Claude Code)",
+  "notes": [
+    "Three rounds. In each round the setups took turns.",
+    "Round 1 used an earlier wording of the plugin's instructions. Its hard-bug runs were made 20 minutes before the rest.",
+    "The planted-review answers of round 1 were scored again after the check was made fairer; all three got full marks."
+  ],
   "rows": [
     {
-      "task": "design-sync",
+      "task": "small-edit",
       "setup": "autogear",
       "run": 1,
       "score": 1,
       "failed": [],
-      "seconds": 174.18,
-      "cost": 0.6910194000000001,
-      "isError": false,
-      "effort": "high",
-      "agents": 0,
-      "models": {
-        "claude-haiku-5-5": 4.44e-05,
-        "claude-opus-5-6": 0.690975
-      }
-    },
-    {
-      "task": "design-sync",
-      "setup": "medium",
-      "run": 1,
-      "score": 1,
-      "failed": [],
-      "seconds": 179.198,
-      "cost": 0.7487244,
+      "seconds": 13.614,
+      "cost": 0.1128995,
       "isError": false,
       "effort": "medium",
       "agents": 0,
       "models": {
-        "claude-opus-5-6": 0.7487244
+        "claude-haiku-5-5": 3.61e-05,
+        "claude-opus-5-6": 0.1128634
       }
     },
     {
-      "task": "design-sync",
+      "task": "small-edit",
+      "setup": "medium",
+      "run": 1,
+      "score": 1,
+      "failed": [],
+      "seconds": 23.453,
+      "cost": 0.15392720000000001,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.15392720000000001
+      }
+    },
+    {
+      "task": "small-edit",
       "setup": "xhigh",
       "run": 1,
       "score": 1,
       "failed": [],
-      "seconds": 753.159,
-      "cost": 1.3710522,
+      "seconds": 15.922,
+      "cost": 0.1163324,
       "isError": false,
       "effort": "xhigh",
       "agents": 0,
       "models": {
-        "claude-opus-5-6": 1.3710522
+        "claude-opus-5-6": 0.1163324
+      }
+    },
+    {
+      "task": "planted-review",
+      "setup": "autogear",
+      "run": 1,
+      "score": 1,
+      "failed": [],
+      "falseAlarms": 0,
+      "seconds": 18.502,
+      "cost": 0.12709530000000002,
+      "isError": false,
+      "effort": "low",
+      "agents": 0,
+      "models": {
+        "claude-haiku-5-5": 4.0900000000000005e-05,
+        "claude-opus-5-6": 0.1270544
+      }
+    },
+    {
+      "task": "planted-review",
+      "setup": "medium",
+      "run": 1,
+      "score": 1,
+      "failed": [],
+      "falseAlarms": 0,
+      "seconds": 20.019,
+      "cost": 0.129909,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.129909
+      }
+    },
+    {
+      "task": "planted-review",
+      "setup": "xhigh",
+      "run": 1,
+      "score": 1,
+      "failed": [],
+      "falseAlarms": 0,
+      "seconds": 21.539,
+      "cost": 0.13851980000000003,
+      "isError": false,
+      "effort": "xhigh",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.13851980000000003
       }
     },
     {
@@ -95,6 +149,52 @@
       }
     },
     {
+      "task": "design-sync",
+      "setup": "autogear",
+      "run": 1,
+      "score": 1,
+      "failed": [],
+      "seconds": 174.18,
+      "cost": 0.6910194000000001,
+      "isError": false,
+      "effort": "high",
+      "agents": 0,
+      "models": {
+        "claude-haiku-5-5": 4.44e-05,
+        "claude-opus-5-6": 0.690975
+      }
+    },
+    {
+      "task": "design-sync",
+      "setup": "medium",
+      "run": 1,
+      "score": 1,
+      "failed": [],
+      "seconds": 179.198,
+      "cost": 0.7487244,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.7487244
+      }
+    },
+    {
+      "task": "design-sync",
+      "setup": "xhigh",
+      "run": 1,
+      "score": 1,
+      "failed": [],
+      "seconds": 753.159,
+      "cost": 1.3710522,
+      "isError": false,
+      "effort": "xhigh",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 1.3710522
+      }
+    },
+    {
       "task": "parallel-build",
       "setup": "autogear",
       "run": 1,
@@ -141,98 +241,469 @@
       }
     },
     {
+      "task": "small-edit",
+      "setup": "autogear",
+      "run": 2,
+      "score": 1,
+      "failed": [],
+      "seconds": 12.14,
+      "cost": 0.11211470000000001,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-haiku-5-5": 3.770000000000001e-05,
+        "claude-opus-5-6": 0.11207700000000001
+      }
+    },
+    {
+      "task": "small-edit",
+      "setup": "medium",
+      "run": 2,
+      "score": 1,
+      "failed": [],
+      "seconds": 14.591,
+      "cost": 0.12021380000000001,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.12021380000000001
+      }
+    },
+    {
+      "task": "small-edit",
+      "setup": "xhigh",
+      "run": 2,
+      "score": 1,
+      "failed": [],
+      "seconds": 18.766,
+      "cost": 0.1266984,
+      "isError": false,
+      "effort": "xhigh",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.1266984
+      }
+    },
+    {
       "task": "planted-review",
       "setup": "autogear",
-      "run": 1,
+      "run": 2,
       "score": 1,
       "failed": [],
       "falseAlarms": 0,
-      "seconds": 18.502,
-      "cost": 0.12709530000000002,
+      "seconds": 18.86,
+      "cost": 0.1296473,
       "isError": false,
       "effort": "low",
       "agents": 0,
       "models": {
-        "claude-haiku-5-5": 4.0900000000000005e-05,
-        "claude-opus-5-6": 0.1270544
+        "claude-haiku-5-5": 4.25e-05,
+        "claude-opus-5-6": 0.1296048
       }
     },
     {
       "task": "planted-review",
       "setup": "medium",
-      "run": 1,
-      "score": 0.923076923076923,
+      "run": 2,
+      "score": 1,
       "failed": [],
-      "falseAlarms": 1,
-      "seconds": 20.019,
-      "cost": 0.129909,
+      "falseAlarms": 0,
+      "seconds": 18.884,
+      "cost": 0.1287426,
       "isError": false,
       "effort": "medium",
       "agents": 0,
       "models": {
-        "claude-opus-5-6": 0.129909
+        "claude-opus-5-6": 0.1287426
       }
     },
     {
       "task": "planted-review",
       "setup": "xhigh",
-      "run": 1,
-      "score": 0.923076923076923,
+      "run": 2,
+      "score": 1,
       "failed": [],
-      "falseAlarms": 1,
-      "seconds": 21.539,
-      "cost": 0.13851980000000003,
+      "falseAlarms": 0,
+      "seconds": 20.271,
+      "cost": 0.1413132,
       "isError": false,
       "effort": "xhigh",
       "agents": 0,
       "models": {
-        "claude-opus-5-6": 0.13851980000000003
+        "claude-opus-5-6": 0.1413132
+      }
+    },
+    {
+      "task": "hard-bug",
+      "setup": "autogear",
+      "run": 2,
+      "score": 1,
+      "failed": [],
+      "seconds": 48.051,
+      "cost": 0.27705230000000003,
+      "isError": false,
+      "effort": "high",
+      "agents": 0,
+      "models": {
+        "claude-haiku-5-5": 4.19e-05,
+        "claude-opus-5-6": 0.27701040000000005
+      }
+    },
+    {
+      "task": "hard-bug",
+      "setup": "medium",
+      "run": 2,
+      "score": 1,
+      "failed": [],
+      "seconds": 47.023,
+      "cost": 0.2964384,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.2964384
+      }
+    },
+    {
+      "task": "hard-bug",
+      "setup": "xhigh",
+      "run": 2,
+      "score": 1,
+      "failed": [],
+      "seconds": 58.62,
+      "cost": 0.3083764,
+      "isError": false,
+      "effort": "xhigh",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.3083764
+      }
+    },
+    {
+      "task": "design-sync",
+      "setup": "autogear",
+      "run": 2,
+      "score": 1,
+      "failed": [],
+      "seconds": 147.176,
+      "cost": 0.5905218000000001,
+      "isError": false,
+      "effort": "high",
+      "agents": 0,
+      "models": {
+        "claude-haiku-5-5": 4.600000000000001e-05,
+        "claude-opus-5-6": 0.5904758000000001
+      }
+    },
+    {
+      "task": "design-sync",
+      "setup": "medium",
+      "run": 2,
+      "score": 1,
+      "failed": [],
+      "seconds": 174.202,
+      "cost": 0.712319,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.712319
+      }
+    },
+    {
+      "task": "design-sync",
+      "setup": "xhigh",
+      "run": 2,
+      "score": 1,
+      "failed": [],
+      "seconds": 242.408,
+      "cost": 0.9544648,
+      "isError": false,
+      "effort": "xhigh",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.9544648
+      }
+    },
+    {
+      "task": "parallel-build",
+      "setup": "autogear",
+      "run": 2,
+      "score": 1,
+      "failed": [],
+      "seconds": 163.637,
+      "cost": 0.7585939999999999,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-haiku-5-5": 4.1e-05,
+        "claude-opus-5-6": 0.7585529999999999
+      }
+    },
+    {
+      "task": "parallel-build",
+      "setup": "medium",
+      "run": 2,
+      "score": 1,
+      "failed": [],
+      "seconds": 116.156,
+      "cost": 0.5162802,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.5162802
+      }
+    },
+    {
+      "task": "parallel-build",
+      "setup": "xhigh",
+      "run": 2,
+      "score": 1,
+      "failed": [],
+      "seconds": 206.192,
+      "cost": 0.8697656,
+      "isError": false,
+      "effort": "xhigh",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.8697656
       }
     },
     {
       "task": "small-edit",
       "setup": "autogear",
-      "run": 1,
+      "run": 3,
       "score": 1,
       "failed": [],
-      "seconds": 13.614,
-      "cost": 0.1128995,
+      "seconds": 17.094,
+      "cost": 0.11628850000000002,
       "isError": false,
       "effort": "medium",
       "agents": 0,
       "models": {
-        "claude-haiku-5-5": 3.61e-05,
-        "claude-opus-5-6": 0.1128634
+        "claude-haiku-5-5": 3.770000000000001e-05,
+        "claude-opus-5-6": 0.11625080000000002
       }
     },
     {
       "task": "small-edit",
       "setup": "medium",
-      "run": 1,
+      "run": 3,
       "score": 1,
       "failed": [],
-      "seconds": 23.453,
-      "cost": 0.15392720000000001,
+      "seconds": 14.35,
+      "cost": 0.11778459999999999,
       "isError": false,
       "effort": "medium",
       "agents": 0,
       "models": {
-        "claude-opus-5-6": 0.15392720000000001
+        "claude-opus-5-6": 0.11778459999999999
       }
     },
     {
       "task": "small-edit",
       "setup": "xhigh",
-      "run": 1,
+      "run": 3,
       "score": 1,
       "failed": [],
-      "seconds": 15.922,
-      "cost": 0.1163324,
+      "seconds": 13.339,
+      "cost": 0.11968619999999999,
       "isError": false,
       "effort": "xhigh",
       "agents": 0,
       "models": {
-        "claude-opus-5-6": 0.1163324
+        "claude-opus-5-6": 0.11968619999999999
+      }
+    },
+    {
+      "task": "planted-review",
+      "setup": "autogear",
+      "run": 3,
+      "score": 1,
+      "failed": [],
+      "falseAlarms": 0,
+      "seconds": 19.302,
+      "cost": 0.12664950000000003,
+      "isError": false,
+      "effort": "low",
+      "agents": 0,
+      "models": {
+        "claude-haiku-5-5": 4.25e-05,
+        "claude-opus-5-6": 0.12660700000000003
+      }
+    },
+    {
+      "task": "planted-review",
+      "setup": "medium",
+      "run": 3,
+      "score": 1,
+      "failed": [],
+      "falseAlarms": 0,
+      "seconds": 18.953,
+      "cost": 0.127714,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.127714
+      }
+    },
+    {
+      "task": "planted-review",
+      "setup": "xhigh",
+      "run": 3,
+      "score": 1,
+      "failed": [],
+      "falseAlarms": 0,
+      "seconds": 18.516,
+      "cost": 0.1347738,
+      "isError": false,
+      "effort": "xhigh",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.1347738
+      }
+    },
+    {
+      "task": "hard-bug",
+      "setup": "autogear",
+      "run": 3,
+      "score": 1,
+      "failed": [],
+      "seconds": 58.676,
+      "cost": 0.3145021,
+      "isError": false,
+      "effort": "high",
+      "agents": 0,
+      "models": {
+        "claude-haiku-5-5": 4.19e-05,
+        "claude-opus-5-6": 0.3144602
+      }
+    },
+    {
+      "task": "hard-bug",
+      "setup": "medium",
+      "run": 3,
+      "score": 1,
+      "failed": [],
+      "seconds": 50.695,
+      "cost": 0.2934314,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.2934314
+      }
+    },
+    {
+      "task": "hard-bug",
+      "setup": "xhigh",
+      "run": 3,
+      "score": 1,
+      "failed": [],
+      "seconds": 66.999,
+      "cost": 0.32648320000000003,
+      "isError": false,
+      "effort": "xhigh",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.32648320000000003
+      }
+    },
+    {
+      "task": "design-sync",
+      "setup": "autogear",
+      "run": 3,
+      "score": 1,
+      "failed": [],
+      "seconds": 235.221,
+      "cost": 0.9504186,
+      "isError": false,
+      "effort": "high",
+      "agents": 0,
+      "models": {
+        "claude-haiku-5-5": 4.600000000000001e-05,
+        "claude-opus-5-6": 0.9503726
+      }
+    },
+    {
+      "task": "design-sync",
+      "setup": "medium",
+      "run": 3,
+      "score": 1,
+      "failed": [],
+      "seconds": 213.559,
+      "cost": 0.9084652,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.9084652
+      }
+    },
+    {
+      "task": "design-sync",
+      "setup": "xhigh",
+      "run": 3,
+      "score": 1,
+      "failed": [],
+      "seconds": 311.527,
+      "cost": 1.0822604,
+      "isError": false,
+      "effort": "xhigh",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 1.0822604
+      }
+    },
+    {
+      "task": "parallel-build",
+      "setup": "autogear",
+      "run": 3,
+      "score": 1,
+      "failed": [],
+      "seconds": 168.991,
+      "cost": 0.7684008,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-haiku-5-5": 4.1e-05,
+        "claude-opus-5-6": 0.7683598
+      }
+    },
+    {
+      "task": "parallel-build",
+      "setup": "medium",
+      "run": 3,
+      "score": 1,
+      "failed": [],
+      "seconds": 185.554,
+      "cost": 0.8284392,
+      "isError": false,
+      "effort": "medium",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.8284392
+      }
+    },
+    {
+      "task": "parallel-build",
+      "setup": "xhigh",
+      "run": 3,
+      "score": 1,
+      "failed": [],
+      "seconds": 214.024,
+      "cost": 0.8971442,
+      "isError": false,
+      "effort": "xhigh",
+      "agents": 0,
+      "models": {
+        "claude-opus-5-6": 0.8971442
       }
     }
   ]

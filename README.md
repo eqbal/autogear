@@ -4,16 +4,6 @@
 
 ![You send a message. Haiku, a tiny and fast model, labels it, here as debug. Claude then works at the effort for that label: plan high, debug high, code medium, review low, parallel medium.](assets/how-it-works.png)
 
-```
-❯ uploads fail at random, no idea why
-⚙ code → debug · Opus 5.6 · effort medium → high
-⏺ Check the status code of a failed upload first…
-
-❯ review this function
-⚙ debug → review · Opus 5.6 · effort high → low
-⏺ Pass an initial value to reduce…
-```
-
 ## Install
 
 In Claude Code, type:
@@ -24,34 +14,36 @@ In Claude Code, type:
 
 Start a new session and work as usual. There is nothing to set up.
 
+You need Claude Code 2.1.340 or later, and one of these models: Opus, Sonnet or Haiku 5.5 or newer, or Fable 5.1 or newer. On older models autogear steps aside, because there [each change of effort costs too much](#how-it-works).
+
 ## Does it help?
 
-We gave Claude the same five coding tasks in three ways: always at `xhigh`, always at `medium`, and with autogear. Hidden checks scored each result. All runs used Opus 5.6.
+We gave Claude the same five coding tasks in three ways: always at `xhigh`, always at `medium`, and with autogear. We did that three times, on Opus 5.6, and scored every result with hidden checks. These are the averages for one round of five tasks:
 
-| | Cost | Time | Score |
+| | Cost | Time | Checks passed |
 |---|---|---|---|
-| Always `xhigh` | $3.27 | 24 min | 98% |
-| **autogear** | **$1.83** | **9 min** | **100%** |
-| Always `medium` | $1.81 | 8 min | 98% |
+| Always `xhigh` | $2.74 | 14 min | 100% |
+| **autogear** | **$1.99** | **8 min** | **100%** |
+| Always `medium` | $1.95 | 7 min | 100% |
 
-**Against always `xhigh`, autogear cost 44% less and took 62% less time.** Nearly all of that came from the two biggest tasks. On small ones there was little difference.
+**If you usually work at `xhigh`:** autogear cost 27% less and took 45% less time, and the work passed the same checks. It varied a lot between rounds, from 11% to 44% less money and from 20% to 62% less time. Most of the saving came from the two biggest tasks.
 
-**Always `medium` was just as cheap.** If you never leave `medium`, autogear will not save you money. What it adds is high effort for plans and hard bugs, without you having to think about it.
+**If you usually work at `medium`:** autogear will not save you money. It gives plans and hard bugs more effort without you having to think about it. Our tasks were not hard enough to show whether that gives better work.
 
-This is one run per task, so read it as an estimate and not a promise. Costs are list prices.
+Costs are list prices.
 
 <details>
 <summary>Each task</summary>
 
 | Task | Always `xhigh` | autogear | Always `medium` |
 |---|---|---|---|
-| Small edit | $0.12, 16 s | $0.11, 14 s | $0.15, 23 s |
-| Code review | $0.14, 22 s | $0.13, 19 s | $0.13, 20 s |
-| Hard bug | $0.31, 57 s | $0.31, 53 s | $0.29, 48 s |
-| Design, then build | $1.37, 753 s | $0.69, 174 s | $0.75, 179 s |
-| Three small modules | $1.34, 589 s | $0.59, 290 s | $0.50, 213 s |
+| Small edit | $0.12, 16 s | $0.11, 14 s | $0.13, 17 s |
+| Code review | $0.14, 20 s | $0.13, 19 s | $0.13, 19 s |
+| Hard bug | $0.31, 61 s | $0.30, 53 s | $0.29, 49 s |
+| Design, then build | $1.14, 436 s | $0.74, 186 s | $0.79, 189 s |
+| Three small modules | $1.03, 336 s | $0.71, 207 s | $0.61, 172 s |
 
-The tasks, the hidden checks and the raw results are in [`benchmark/`](benchmark). To run it yourself, use `node benchmark/run.mjs --runs 1`. It costs about $7.
+The tasks, the hidden checks, how we ran them and every raw result are in [`benchmark/`](benchmark).
 
 </details>
 
@@ -69,8 +61,13 @@ Your chat stays on the model you chose. The table was made with Opus in mind, an
 
 ## What you see
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screen-dark.png">
+  <img src="assets/screen-light.png" width="720" alt="A Claude Code session. After a message about failing uploads, a line reads: code to debug, Opus 5.6, effort medium to high. After a review request: debug to review, effort high to low. The current gear is under the prompt.">
+</picture>
+
 - **A line in the chat** each time something changes: the gear, the model and the effort.
-- **A row under the prompt** with the current gear. When agents are running, it shows how many, and what they run on:
+- **A row under the prompt**, in the terminal, with the current gear. When agents are running, it shows how many, and what they run on:
 
 ```
 ⚙ parallel · Opus 5.6 · medium  ⇉ 3 agents · Sonnet 5.6 · medium
@@ -78,10 +75,11 @@ Your chat stays on the model you chose. The table was made with Opus in mind, an
 
 ## You stay in control
 
-- **Change `/effort` yourself** and autogear pauses. Your choice wins.
+- **Type `/effort` with a level** and autogear pauses. Your choice wins until you type `/autogear on`.
+- **Write `ultrathink`** in a message and that message keeps the extra effort. autogear carries on after it.
 - **`/autogear`** shows the table and the current gear.
 - **`/autogear off`** and **`/autogear on`** stop and start it for this session.
-- Slash commands and skills keep their own effort.
+- Slash commands keep their own effort.
 - If `CLAUDE_CODE_EFFORT_LEVEL` is set, autogear stays out of the way.
 
 ## How it works
@@ -90,16 +88,25 @@ Your chat stays on the model you chose. The table was made with Opus in mind, an
 2. Haiku, a small and fast model, reads it and answers with one word, such as `debug`. This takes about 0.7 seconds.
 3. autogear sends your message to your usual model with the effort for that gear.
 
-**Why change the effort and not the model?** Claude Code keeps your conversation in a cache, so it does not pay full price for it again on each message. Changing the effort keeps that cache. Changing the model throws it away. In our test, one message in a medium-sized chat cost $0.017 after an effort change and $0.088 after a model change.
+**Why change the effort and not the model?** Claude Code keeps your conversation in a cache, so it does not pay full price for it again on each message. Changing the model throws that cache away. At list prices, moving a 100,000-token chat from Opus 5.6 to Sonnet 5.6 for one message only pays off if the answer is tens of thousands of tokens long. That almost never happens, so autogear leaves your model alone.
+
+Changing the effort keeps the cache, but only on newer models. We measured it:
+
+| Models | After a change of effort |
+|---|---|
+| Opus 5.5 and 5.6, Sonnet 5.5 and 5.6, Haiku 5.5, Fable 5.1 and 5.2 | The cache is kept |
+| Opus 4.7, 4.8 and 5, Sonnet 4.6 and 5 | The whole chat is paid for again |
+
+That is why autogear steps aside on older models.
 
 If Haiku is slow or gives no clear answer, your message goes out in the `code` gear after 2.5 seconds at most.
 
 ## Good to know
 
 - **Privacy.** Haiku gets the start and end of your message (up to 2,000 characters), through the same account as your chat. autogear saves none of it.
-- **Cost.** One label costs about $0.00004, or one cent for 250 messages. The agent's description adds about 130 tokens to each session.
+- **Cost.** One label costs about $0.00004, or one cent for 250 messages. The agent's description adds about 180 tokens to each session.
 - **It can guess wrong.** Use `/autogear off` or set `/effort` when you want full control.
-- **Agents are for large pieces only.** They cost more, because each one reads the project again and Claude checks its work. In our test, splitting three small modules cost about three times as much and was no faster, so Claude now builds pieces like that itself. We have not measured large ones yet.
+- **Agents are for large pieces only.** They cost more, because each one reads the project again and Claude checks its work. In our test, splitting three small modules [cost about twice as much](benchmark#splitting-work) and was no faster, so Claude now builds pieces like that itself. We have not measured large ones yet.
 - **It works message by message.** If you send a message while Claude is still working, it joins the current gear.
 - **Resumed sessions** start in the `code` gear until your next message.
 
@@ -107,7 +114,7 @@ If Haiku is slow or gives no clear answer, your message goes out in the `code` g
 
 **Picking the gear: about 95% right.** We wrote 139 example messages in 11 languages, with vague and misleading ones among them. We tuned the instructions on 72 of them. The score, 127 of 134, comes from the other 67, each labelled twice. All of them are in [`evals/labels.json`](evals/labels.json).
 
-The live checks run real sessions and read the effort of each request as it goes out. They cover changing `/effort` and `/model`, skills, plan mode, compacting, resuming, messages sent while Claude works, Haiku being out of reach, and main chats on Opus, Sonnet and Haiku. Tested on Claude Code 2.1.355 on macOS.
+The live checks run real sessions and read the effort of each request as it goes out. They cover changing `/effort` and `/model`, skills, plan mode, compacting, resuming, messages sent while Claude works, Haiku being out of reach, older models, and main chats on Opus, Sonnet and Haiku. They ran on Claude Code 2.1.355 on macOS. The unit tests also pass on 2.1.340, 2.1.352 and 2.1.357, and on Linux and Windows.
 
 ```bash
 claude plugin test .          # unit tests, free
@@ -118,7 +125,7 @@ node evals/parallel.mjs       # splitting work, about $1
 
 ## Change the table
 
-Fork this repo and edit `GEARS` in [`hooks/gears.ts`](hooks/gears.ts). The agent's model and effort are at the top of [`agents/implementer.md`](agents/implementer.md). To try your copy, run `claude --plugin-dir path/to/your/copy`.
+Fork this repo and edit `GEARS` in [`hooks/gears.ts`](hooks/gears.ts). Update the table in this README and the efforts in `tests/` to match, since the checks compare them. The agent's model and effort are at the top of [`agents/implementer.md`](agents/implementer.md). To try your copy, run `claude --plugin-dir path/to/your/copy`.
 
 ## Uninstall
 
