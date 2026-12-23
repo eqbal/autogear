@@ -1,3 +1,5 @@
+<img src="assets/icon.svg" width="96" alt="A gear stick pattern with five positions">
+
 # autogear
 
 **An automatic gearbox for Claude Code.** You just type. autogear works out what kind of task it is and sets the right effort for it, so you don't have to keep changing `/effort` and `/model`.
