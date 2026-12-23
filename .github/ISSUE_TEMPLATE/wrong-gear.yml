@@ -1,0 +1,31 @@
+name: Wrong gear
+description: autogear picked the wrong gear for a message
+title: "Wrong gear: "
+labels: [wrong gear]
+body:
+  - type: textarea
+    id: message
+    attributes:
+      label: The message
+      description: What you typed. Issues are public, so change or remove anything private.
+    validations:
+      required: true
+  - type: dropdown
+    id: got
+    attributes:
+      label: The gear it picked
+      options: [plan, debug, review, code, parallel, it stayed in the same gear]
+    validations:
+      required: true
+  - type: dropdown
+    id: wanted
+    attributes:
+      label: The gear you expected
+      options: [plan, debug, review, code, parallel, it should have stayed in the same gear]
+    validations:
+      required: true
+  - type: input
+    id: before
+    attributes:
+      label: What Claude was doing just before (optional)
+      placeholder: planning a new service
