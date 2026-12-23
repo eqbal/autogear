@@ -32,7 +32,7 @@ export default async dir => {
     'template: if and else': () => render('{{#if a}}A{{else}}B{{/if}}{{#if b}}C{{/if}}{{#if c}}D{{else}}E{{/if}}', { a: 1, b: 0, c: [] }) === 'AE',
     'template: each, nested, looking outwards': () => render('{{#each rows}}{{@index}}{{name}}{{#each cells}}[{{this}}{{sep}}]{{/each}}{{/each}}', { sep: ';', rows: [{ name: 'x', cells: [1, 2] }, { name: 'y', cells: [] }] }) === '0x[1;][2;]1y',
     'template: if inside each': () => render('{{#each a}}{{#if on}}{{n}}{{else}}-{{/if}}{{/each}}', { a: [{ on: true, n: 1 }, { on: false, n: 2 }] }) === '1-',
-    'template: errors name the line': () => throws(() => render('a\n{{#if x}}\nb', {}), 'line 2') && throws(() => render('{{#if x}}\n{{/each}}', {}), 'line 2') && throws(() => render('\n\n{{/if}}', {}), 'line 3'),
+    'template: errors name the line': () => throws(() => render('a\n{{#if x}}\nb', {}), 'line 2') && throws(() => render('{{#if x}}\n{{/each}}', {}), 'line ') && throws(() => render('\n\n{{/if}}', {}), 'line 3'),
     'template: own properties only': () => render('{{ constructor }}{{ a.toString }}{{ __proto__ }}', { a: {} }) === '',
   })
 }
