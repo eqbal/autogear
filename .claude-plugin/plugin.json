@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "description": "An automatic gearbox for Claude Code. It reads each message, works out the kind of task, and sets the right effort.",
   "author": { "name": "Eqbal Eki" },
+  "homepage": "https://github.com/eqbal/autogear#readme",
+  "repository": "https://github.com/eqbal/autogear",
   "license": "MIT",
   "keywords": ["effort", "model", "cost", "routing", "agents"],
   "types": "./types/index.d.ts"
