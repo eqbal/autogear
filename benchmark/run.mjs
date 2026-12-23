@@ -1,5 +1,5 @@
 // Runs the benchmark. Usage:
-//   node benchmark/run.mjs [--tasks a,b] [--setups a,b] [--runs 3] [--at-once 3] [--max-cost 30] [--out name]
+//   node benchmark/run.mjs [--tasks a,b] [--setups a,b] [--runs 3] [--at-once 3] [--max-cost 30] [--model id] [--out name]
 // Every run uses your own Claude Code login. Costs shown are list prices.
 import { execFileSync, spawn } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -22,6 +22,8 @@ const { values } = parseArgs({
     runs: { type: 'string', default: '3' },
     'at-once': { type: 'string', default: '3' },
     'max-cost': { type: 'string', default: '30' },
+    // An exact version, since a short name such as opus can change between runs.
+    model: { type: 'string', default: 'claude-opus-5-6' },
     out: { type: 'string', default: new Date().toISOString().slice(0, 10) },
   },
 })
@@ -48,7 +50,7 @@ async function runOne(task, setup, run) {
   const output = await new Promise(done => {
     const child = spawn('claude', [
       '-p', readFileSync(join(from, 'prompt.md'), 'utf8').trim(),
-      '--output-format', 'stream-json', '--verbose', '--model', 'opus', '--effort', effort,
+      '--output-format', 'stream-json', '--verbose', '--model', values.model, '--effort', effort,
       ...[...plugins, join(ROOT, 'evals/observer')].flatMap(dir => ['--plugin-dir', dir]),
       '--setting-sources', 'project', '--strict-mcp-config', '--permission-mode', 'acceptEdits',
       '--allowedTools', 'Bash(node:*)', 'Bash(git:*)', 'Bash(ls:*)', 'Bash(cat:*)', 'Bash(npm test:*)',
