@@ -15,8 +15,8 @@ const INSTRUCTIONS = `You label one message a developer sent to a coding assista
 plan: architecture, system design, choosing an approach, or planning a large change before coding
 debug: finding the unknown cause of a bug, crash, flaky or slow behaviour
 review: checking or giving feedback on existing code, a diff or a pull request
-parallel: building two or more sizeable pieces that do not depend on each other and belong in different files, asked for in one message
-code: everything else, including building one thing, editing, small fixes with a known cause, questions, running commands
+parallel: building two or more separate things that do not depend on each other, such as apps, services, packages, modules or features, asked for in one message, however long and detailed
+code: everything else, including building one thing with many parts, editing, small fixes with a known cause, questions, running commands
 same: a short follow-up that only continues the current work, such as yes, continue, next, option 2
 
 When the current work is plan and the message approves the plan or says to start building, the answer is code.
@@ -53,4 +53,4 @@ export async function labelMessage(
 }
 
 /** What Claude reads beside a message in the parallel gear. */
-export const SPLIT = `This request looks like several independent pieces. If each piece is sizeable and they touch different files, start one autogear:implementer agent per piece, all in the same message, then check and connect the results yourself. Give each agent its goal, the files it owns, the constraints and how to check its work. Leave out the model and effort parameters. If the pieces are small or share files, do them yourself instead.`
+export const SPLIT = `This request looks like several independent pieces. Splitting costs more than doing the work yourself, since each agent reads the project again and you still check its work. So build small pieces yourself, such as modules of one or two files. When each piece is a large job of its own, with many files that no other piece touches, start one autogear:implementer agent per piece, all in the same message, then check and connect the results yourself. Give each agent its goal, the files it owns, the constraints and how to check its work. Leave out the model and effort parameters.`

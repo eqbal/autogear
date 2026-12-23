@@ -45,6 +45,7 @@ export async function runSession({
     child.stdin.write(`${JSON.stringify({ type: 'user', message: { role: 'user', content: text } })}\n`)
   const turns = []
   const agents = []
+  const tools = [] // Names of the tools the main chat used.
   let last = {}
   let spent = 0
 
@@ -59,10 +60,12 @@ export async function runSession({
       if (done) break
       const event = JSON.parse(value)
       for (const block of event.message?.content ?? []) {
-        if (block.type === 'tool_use' && block.name === 'Agent') agents.push(block.input)
+        if (block.type !== 'tool_use') continue
+        if (!event.parent_tool_use_id) tools.push(block.name)
+        if (block.name === 'Agent') agents.push(block.input)
       }
       if (event.type === 'result') result = event
-      else if (stopWhen({ agents, steps: observed() })) {
+      else if (stopWhen({ agents, tools, steps: observed() })) {
         child.kill()
         break
       }

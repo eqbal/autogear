@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Builds one independent piece of a larger build, on a cheaper model. Use proactively when a request holds two or more sizeable pieces that touch different files and do not depend on each other. Start one implementer per piece, all in the same message, and give each its goal, the files it owns, the constraints, and how to check the result. Leave out the model and effort parameters, since this agent sets its own. Do not use it for a single piece, a small edit, or pieces that change the same file. Do those yourself.
+description: Builds one large, independent piece of a larger build, on a cheaper model. Use proactively when a request holds two or more large pieces, each with many files that no other piece touches. Start one implementer per piece, all in the same message, and give each its goal, the files it owns, the constraints, and how to check the result. Leave out the model and effort parameters, since this agent sets its own. Do not use it for a single piece, modules of one or two files, or pieces that change the same file. Do those yourself.
 model: sonnet
 effort: medium
 disallowedTools: Agent
