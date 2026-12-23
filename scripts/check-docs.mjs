@@ -1,7 +1,8 @@
 // Fails when the README disagrees with the code or with the benchmark results.
 import { readFileSync, readdirSync } from 'node:fs'
 
-const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
+// Windows checkouts can have \r\n line ends.
+const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
 const gears = [...read('hooks/gears.ts').matchAll(/^ {2}(\w+): \{ effort: '(\w+)'/gm)].map(([, name, effort]) => `${name} ${effort}`)
 const rows = [...read('README.md').matchAll(/^\| `(\w+)` \|[^|]+\| (\w+) \|/gm)].map(([, name, effort]) => `${name} ${effort}`)
 const agent = read('agents/implementer.md')
@@ -12,6 +13,7 @@ if (!/^model: sonnet$/m.test(agent) || !/^effort: medium$/m.test(agent)) problem
 
 const latest = readdirSync(new URL('../benchmark/results', import.meta.url)).sort().at(-1)
 const runs = JSON.parse(read(`benchmark/results/${latest}`)).rows
+if (runs.some(run => run.cost === null)) problems.push(`${latest} has a run without a cost, so its totals are too low`)
 for (const [setup, name] of [['xhigh', 'Always `xhigh`'], ['medium', 'Always `medium`'], ['autogear', '**autogear**']]) {
   const mine = runs.filter(run => run.setup === setup)
   const sum = key => mine.reduce((total, run) => total + run[key], 0)
